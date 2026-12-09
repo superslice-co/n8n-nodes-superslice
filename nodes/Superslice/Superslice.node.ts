@@ -85,6 +85,7 @@ export class Superslice implements INodeType {
 					{ name: 'Link', value: 'url', description: 'A public link Superslice can download the file from' },
 				],
 				default: 'binary',
+				required: true,
 				displayOptions: { show: { operation: ['slice'] } },
 			},
 			{
@@ -111,6 +112,7 @@ export class Superslice implements INodeType {
 				type: 'options',
 				options: SLICERS,
 				default: 'bambu-studio',
+				required: true,
 				displayOptions: { show: { operation: ['slice'] } },
 			},
 			{
@@ -157,6 +159,7 @@ export class Superslice implements INodeType {
 				name: 'wait',
 				type: 'boolean',
 				default: true,
+				required: true,
 				description: 'Whether to wait until the slice finishes, so the output has the price and print time',
 				displayOptions: { show: { operation: ['slice'] } },
 			},
