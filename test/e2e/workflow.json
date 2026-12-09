@@ -1,0 +1,29 @@
+{
+  "id": "sse2e",
+  "name": "Superslice e2e",
+  "active": false,
+  "nodes": [
+    { "id": "1", "name": "Start", "type": "n8n-nodes-base.manualTrigger", "typeVersion": 1, "position": [0, 0], "parameters": {} },
+    { "id": "2", "name": "Download", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": [200, 0],
+      "parameters": { "url": "https://docs.superslice.co/samples/bracket.stl", "options": { "response": { "response": { "responseFormat": "file" } } } } },
+    { "id": "3", "name": "Slice upload", "type": "@superslice-co/n8n-nodes-superslice.superslice", "typeVersion": 1, "position": [400, 0],
+      "credentials": { "supersliceApi": { "id": "sscred", "name": "Superslice dev" } },
+      "parameters": { "operation": "slice", "source": "binary", "binaryPropertyName": "data", "slicer": "bambu-studio",
+        "printer": "Bambu Lab P1S 0.4 nozzle", "process": "0.20mm Standard @BBL X1C", "filament": "Bambu PLA Basic @BBL P1S 0.4 nozzle", "plateType": "Textured PEI Plate",
+        "wait": true, "options": { "filename": "bracket.stl", "timeoutMinutes": 4 } } },
+    { "id": "4", "name": "Slice link", "type": "@superslice-co/n8n-nodes-superslice.superslice", "typeVersion": 1, "position": [600, 0],
+      "credentials": { "supersliceApi": { "id": "sscred", "name": "Superslice dev" } },
+      "parameters": { "operation": "slice", "source": "url", "fileUrl": "https://docs.superslice.co/samples/bracket.stl", "slicer": "bambu-studio",
+        "printer": "Bambu Lab P1S 0.4 nozzle", "process": "0.20mm Standard @BBL X1C", "filament": "Bambu PLA Basic @BBL P1S 0.4 nozzle", "plateType": "Textured PEI Plate", "wait": true, "options": {} } },
+    { "id": "5", "name": "Get", "type": "@superslice-co/n8n-nodes-superslice.superslice", "typeVersion": 1, "position": [800, 0],
+      "credentials": { "supersliceApi": { "id": "sscred", "name": "Superslice dev" } },
+      "parameters": { "operation": "get", "sliceId": "={{ $json.id }}" } }
+  ],
+  "connections": {
+    "Start": { "main": [[{ "node": "Download", "type": "main", "index": 0 }]] },
+    "Download": { "main": [[{ "node": "Slice upload", "type": "main", "index": 0 }]] },
+    "Slice upload": { "main": [[{ "node": "Slice link", "type": "main", "index": 0 }]] },
+    "Slice link": { "main": [[{ "node": "Get", "type": "main", "index": 0 }]] }
+  },
+  "settings": {}
+}

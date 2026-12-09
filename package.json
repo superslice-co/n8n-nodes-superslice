@@ -1,0 +1,32 @@
+{
+  "name": "@superslice-co/n8n-nodes-superslice",
+  "version": "0.1.0",
+  "description": "Slice 3D files and get print prices in n8n workflows with Superslice.",
+  "license": "MIT",
+  "homepage": "https://docs.superslice.co",
+  "keywords": ["n8n-community-node-package", "3d-printing", "slicer", "quote"],
+  "author": { "name": "Superslice", "email": "hello@superslice.co" },
+  "repository": { "type": "git", "url": "https://github.com/superslice-co/n8n-nodes-superslice.git" },
+  "scripts": {
+    "build": "n8n-node build",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "npm run build && node --test test/*.test.js"
+  },
+  "files": ["dist"],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": ["dist/credentials/SupersliceApi.credentials.js"],
+    "nodes": ["dist/nodes/Superslice/Superslice.node.js", "dist/nodes/Superslice/SupersliceTrigger.node.js"]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.5.4",
+    "eslint": "9.39.4",
+    "prettier": "3.8.3",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
