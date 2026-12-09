@@ -19,13 +19,13 @@ const presetList = (path: string, needsPrinter: boolean) =>
 		const printer = this.getCurrentNodeParameter('printer') as string;
 		if (!slicer || (needsPrinter && !printer)) return [];
 		const release = await defaultRelease(this, slicer);
-		const { data } = await api<{ data: Array<{ name: string; unsupported?: string | null }> }>(
+		const { data } = await api<{ data: Array<{ name: string; vendor?: string; unsupported?: string | null }> }>(
 			this,
 			'GET',
 			`/v1/engines/${encodeURIComponent(release)}/${path}`,
 			{ qs: needsPrinter ? { printer } : undefined },
 		);
-		return data.filter((p) => !p.unsupported).map((p) => ({ name: p.name, value: p.name }));
+		return data.filter((p) => !p.unsupported).map((p) => ({ name: p.name, value: p.name, description: p.vendor }));
 	};
 
 /** A multipart body with the file and the settings, as POST /v1/slices takes them. */

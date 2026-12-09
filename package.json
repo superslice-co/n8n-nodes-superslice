@@ -1,6 +1,6 @@
 {
   "name": "@superslice-co/n8n-nodes-superslice",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Slice 3D files and get print prices in n8n workflows with Superslice.",
   "license": "MIT",
   "homepage": "https://docs.superslice.co",

@@ -15,6 +15,7 @@ export const SLICERS: INodePropertyOptions[] = [
 	{ name: 'Bambu Studio', value: 'bambu-studio' },
 	{ name: 'Creality Print', value: 'creality-print' },
 	{ name: 'ElegooSlicer', value: 'elegoo-slicer' },
+	{ name: 'OrcaSlicer', value: 'orca-slicer' },
 	{ name: 'PrusaSlicer', value: 'prusa-slicer' },
 ];
 
